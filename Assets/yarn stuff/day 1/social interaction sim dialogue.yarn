@@ -1,0 +1,216 @@
+﻿title: social_interaction_sim_dialogue_opening_node
+---
+You are a monster.
+You have always known this about yourself. Hard not to know it, really.
+It's one of the immutable facts of the universe- 
+the sky is blue,
+the human body is roughly 70% water,
+there's six strings on a standard guitar,
+and you are a monster.
+-> Is there anything that can be done?
+    No, not at all. You're stuck this way.
+    Oh, no need to sound so miserable. You've been aware of this your whole life.
+    <<jump social_interaction_sim_dialogue_opening_node_two>>
+-> Who else knows?
+    Oh, everyone, really. They all know.
+    You see it in how they look at you, don't you? It's hard not to.
+    They know. They all know that something is deeply,
+    fundamentally,
+    wrong with you.
+     <<jump social_interaction_sim_dialogue_opening_node_two>>
+===
+
+
+title: social_interaction_sim_dialogue_opening_node_two
+---
+But why should any of this matter, you ask?
+Well, that's where I come in. You know me, don't you?
+You see, no one likes monsters. Why, at the first chance,
+they'll kill you where you stand.
+I am the only thing standing between you and complete annihilation.
+...
+Dramatic? You think I'm dramatic?
+I'm the only reason you're still alive, you twit!
+No. No, don't argue. Don't. If you argue, if you ignore me, they-
+Oh, whatever. Maybe an example will show you what for.
+<<jump day_1_bedroom>>>
+===
+
+title: day_1_bedroom
+---
+Oh look! Your alarm went off. Wonderful. Naturally, you missed it.
+By a long shot. Lazy ass.
+Oh, well. It's a school day.
+Your dreams might let you forget, but let me remind you.
+You are a college student in a college of indeterminate location,
+studying an indeterminate fine arts major.
+Does it even matter what you study? Your grades are so ass.
+Like, so absolutely ass. That's because you're lazy.
+No, don't fight me on this. You are, and you know it.
+Well, now that you're up, you have some choices to make.
+You can either:
+-> go to the lab, and get some work done.
+    <<jump day_1_lab>>
+-> go to the library to kill time.
+    <<jump day_1_library>>
+-> go to class early so you don't bump into anyone.
+    <<jump day_1_classroom>>
+
+===
+
+title: day_1_lab
+---
+You decide to drag yourself to the lab in order to get some work done.
+About time, oh my god.
+Your grades suck precisely because you lack
+motivation to do anything.
+No, nope, shut up. There's no external factors.
+That's all bullshit you made up to excuse being lazy.
+...
+...
+While in the lab, you see a gaggle of people nearby.
+They're talking and laughing with each other, like people do.
+Something ugly and bitter twists in your chest.
+What right do you have to be jealous, anyway? They're people.
+You're not, remember?
+<<jump day_1_classroom>>
+===
+
+title: day_1_library
+---
+You used to love libraries as a kid.
+Your memory is incredibly spotty, but some of your fondest memories
+have been at your local library. 
+You remember hours curled up between the stacks,
+reading books about fairies,
+then any number of modern mythology retellings,
+then whatever manga looked exciting.
+Nowadays, you don't read at all. Or whatever you read is on your phone.
+Loser.
+You're so lost in thought about your steep decline in character,
+that you don't notice someone coming up behind you.
+<<jump day_1_interaction>>
+===
+
+title: day_1_classroom
+---
+Class is dull.
+It's always dull, isn't it? You're too useless to remember anything.
+...
+Midway through the class time, you hear some of your classmates talking. Something about...
+a party?
+If there's anything real people like, it's parties.
+Your disguise is getting shoddy. If we want to survive, you need to get to the party.
+You don't have time to think about it, though. Before you know it, the day is over.
+<<jump day_1_end>>
+===
+
+
+
+title: day_1_interaction
+---
+Baz: Oh my god, hi! It's been forever, man.
+Well, shit.
+This is Baz. He's a person who's taken pity on you
+and decided that you're worth hanging around.
+He's affable enough,
+but you can tell he's getting sicker of you by the day.
+Now, you have a choice here:
+-> leave and preserve whatever dignity you have left.
+    You get the hell out of dodge before he can ask you anything.
+    <<jump day_1_classroom>>
+-> ... talk to him. I guess.
+    <<jump day_1_choices_minigame>>
+===
+
+title: day_1_choices_minigame
+
+---
+You are an idiot. I hope you know this.
+Baz: What have you been up to, dude? 
+Baz: I feel like I barely hear from you these days. All okay?
+-> You: Yeah! All okay.
+    <<jump dialogue_1_choices_result_1>>
+-> You: It's, uh... not been great.
+    <<jump dialogue_1_choices_result_2>>
+-> (What's he really saying?)
+    <<jump dialogue_1_reality_filter>>
+===
+
+title: dialogue_1_reality_filter
+
+---
+<<declare $realityFilterUsage = 1>>
+Finally. You listened to some sense.
+If there's one thing you've learned, 
+it's that people are liars.
+They never mean what they say. And they use that to parse out
+who the real people are, and who the monsters are.
+This little tool I have helps you find out what they really mean.
+So go on. Use it.
+-> (Reveal.)
+    Baz: The only reason we're having this conversation,
+    Baz: is because social niceties demand it.
+    Baz: I would literally rather be anywhere else right now.
+    Based on that, what's your pick?
+    ->You: Yeah! All okay.
+        <<jump dialogue_1_choices_result_1>>
+    ->You: It's, uh... not been great.
+        <<jump dialogue_1_choices_result_2>>
+===
+
+title: dialogue_1_choices_result_1
+---
+Baz: Good to hear, dude! How's your project?
+You two engage in banal small talk (eugh) about your respective projects.
+It's not worth documenting.
+Don't get too comfortable, though. You see Baz pull out his phone.
+Baz: Shit, is that the time?
+Baz: I'm really sorry, dude, I gotta run.
+Baz: Have a good day!
+And with that, he leaves.
+I guess you have no other choice then.
+<<jump day_1_classroom>>
+===
+title: dialogue_1_choices_result_2
+---
+Baz: Oh, shit, that sucks.
+Liar.
+-> Live in blissful ignorance
+    Baz: Hey, dude, if you ever need to talk,
+    Baz: you know you can message me, right? 
+    Baz: I'm here for you.
+    You hear an alarm go off on his phone.
+    Baz: Shit, man, I have class.
+    Baz: See you around! Take care!
+    ...
+    He's full of shit. 
+    People usually are when they speak to something like you.
+    Let's get going. Can't afford another late attendance.
+    <<jump day_1_classroom>>
+-> (Find the truth)
+    <<set $realityFilterUsage=2>>
+    Baz: What the fuck, dude? That wasn't a real question.
+    Baz: That's just something people say.
+    Baz: Real people, not... whatever you are.
+    Baz: I'm gonna make an excuse to leave.
+    Baz: Fuck off, weirdo.
+    ...
+    See how useful it is to have this tool on you?
+    Come on. Let's get to class.
+    <<jump day_1_classroom>>
+===
+
+title: day_1_end
+---
+Well. It's been an awfully long day, hasn't it?
+Not really, but you like pretending that it has.
+Just to make yourself feel less pathetic.
+Your pillow has a gray spot on it from your head, 
+and your sheets are vaguely sweaty.
+God,
+you really are a mess.
+
+<<change_scene YarnCommandTest>>
+
+===
