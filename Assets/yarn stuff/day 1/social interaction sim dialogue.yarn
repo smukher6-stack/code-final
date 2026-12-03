@@ -1,5 +1,6 @@
 ﻿title: social_interaction_sim_dialogue_opening_node
 ---
+<<background_switch backgroundChange "Blank">>
 You are a monster.
 You have always known this about yourself. Hard not to know it, really.
 It's one of the immutable facts of the universe- 
