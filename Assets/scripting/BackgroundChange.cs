@@ -22,6 +22,18 @@ public class BackgroundChange : MonoBehaviour
             case "Bedroom":
                 backgroundScene.GetComponent<Image>().sprite = backgroundSprites[1];
                 break;
+
+            case "Library":
+                backgroundScene.GetComponent<Image>().sprite = backgroundSprites[2];
+                break;
+
+            case "Labs":
+                backgroundScene.GetComponent<Image>().sprite = backgroundSprites[3];
+                break;
+
+            case "Class":
+                backgroundScene.GetComponent<Image>().sprite = backgroundSprites[4];
+                break;
         }
     }
 
