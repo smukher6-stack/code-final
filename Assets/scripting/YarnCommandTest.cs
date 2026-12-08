@@ -25,6 +25,11 @@ public class YarnCommandTest : MonoBehaviour
         
     }
 
-    
+    [YarnCommand("final_change_scene")]
+    public void SceneShiftTwo()
+    {
+        SceneManager.LoadScene("day3");
+        Debug.Log("woo ok here we go count one Guilty count two Guilty count three");
+    }
 
 }
