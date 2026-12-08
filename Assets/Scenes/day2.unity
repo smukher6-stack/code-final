@@ -572,7 +572,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 336f5de605de47948b17f0c8a3e48945, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AshesSpriteSwitch
-  ashesSprites: []
+  ashesSprites:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   ashessCG: {fileID: 483295632}
 --- !u!4 &1295116061
 Transform:
@@ -1013,7 +1018,7 @@ PrefabInstance:
     - target: {fileID: 8309902628685535410, guid: 52571f68872914e24837210513edea1d, type: 3}
       propertyPath: yarnProject
       value: 
-      objectReference: {fileID: 7545569452688597077, guid: ae811b8ede176df42a11e61093b5a78a, type: 3}
+      objectReference: {fileID: 7545569452688597077, guid: 802f71d751759cf4abf5afbdea9959e8, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
