@@ -143,12 +143,12 @@ title: day_1_interaction
 color: red
 position: -140,117
 ---
-<<declare $bazInteractions:number = 0>>
+<<declare $bazInteraction  = 0>>
 <<baz_switch bazChange Baz_Greeting>>
 Baz: Oh my god, hi! It's been forever, man.
 <<cgOff_Baz bazChange>>
 Well, shit.
-<<declare $socialInteraction:number = 0>>
+<<declare $socialInteraction = 0>>
 <<baz_switch bazChange Baz_Greeting>>
 This is Baz. He's a person who's taken pity on you
 and decided that you're worth hanging around.
@@ -177,7 +177,7 @@ color: red
 position: -159,325
 
 ---
-<<declare $wrongChoice:number = 0>> 
+<<declare $wrongChoice = 0>> 
 <<set $bazInteractions = $bazInteractions + 1>>
 You are an idiot. I hope you know this.
 <<baz_switch bazChange Baz_Greeting>>
@@ -199,7 +199,7 @@ color: red
 position: 75,449
 
 ---
-<<declare $realityFilterUsage:number = 0>>
+<<declare $realityFilterUsage= 0>>
 Finally. You listened to some sense.
 If there's one thing you've learned, 
 it's that people are liars.

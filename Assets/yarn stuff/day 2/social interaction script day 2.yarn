@@ -9,7 +9,7 @@ Also, it reminds you of some stupid song you used to like as a kid.
 Eugh. It's still wormed into your brain.
 No matter. 
 It's Friday. Which means you have class.
-<<if $socialInteraction >= 2 and $wrongChoice = 1>>
+<<if $socialInteraction >= 2 and $wrongChoice == 1>>
 Considering you made a total ass of yourself yesterday,
 it's best we don't talk to anyone.
 <<elseif $socialInteraction >= 1 and $realityFilterUsage >= 1>>
