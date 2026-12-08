@@ -8,18 +8,22 @@ public class CharacterSpriteScript : MonoBehaviour
 {
     public List<Sprite> characterSprites;
     public GameObject characterCG;
+    //riffing on the bg script
 
     private void Awake()
     {
         characterCG.gameObject.SetActive(false);
+        //bc if not they'll show up randomly
     }
 
     [YarnCommand ("baz_switch")]
     public void characterSwitch(string charName)
     {
         characterCG.gameObject.SetActive (true);
+        //ok now they come in
 
         switch (charName)
+            //yeehaw now we switch based on string
         {
             case "Baz_Greeting":
                 characterCG.GetComponent<Image>().sprite = characterSprites[0];
@@ -43,6 +47,8 @@ public class CharacterSpriteScript : MonoBehaviour
     }
 
     [YarnCommand ("cgOff_Baz")]
+    //i gotta manualy change this because
+    //augh
     public void bazOff()
     {
         characterCG.gameObject.SetActive (false);

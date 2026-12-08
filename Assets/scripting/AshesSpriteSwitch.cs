@@ -17,6 +17,9 @@ public class AshesSpriteSwitch : MonoBehaviour
     }
 
     [YarnCommand("ashes_switch")]
+    //had to make multiple scripts for each npc
+    //augh
+    //makes organizing easier tho
     public void characterSwitch(string ashesState)
     {
 
