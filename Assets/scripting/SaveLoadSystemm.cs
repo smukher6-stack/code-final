@@ -1,0 +1,21 @@
+using UnityEngine;
+using Yarn.Unity;
+public class SaveLoadSystemm : MonoBehaviour
+{
+    public DialogueRunner runner;
+
+    public void SaveGame(string saveSlotName)
+    {
+        runner.SaveStateToPersistentStorage(saveSlotName);
+
+        PlayerPrefs.SetString(saveSlotName + "_CurrentNode", runner.Dialogue.CurrentNode);
+        PlayerPrefs.Save();
+    }
+
+    public void LoadGame(string saveSlotName)
+    {
+        runner.LoadStateFromPersistentStorage(saveSlotName);
+        string savedNode = PlayerPrefs.GetString(saveSlotName + "_CurrentNode", "Start");
+        runner.StartDialogue(savedNode);
+    }
+}
