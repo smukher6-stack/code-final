@@ -39,8 +39,12 @@ public class AshesSpriteSwitch : MonoBehaviour
                 ashessCG.GetComponent<Image>().sprite = ashesSprites[2];
                 break;
 
-            case "Ashes_Illusion":
+            case "Ashes_Pissed":
                 ashessCG.GetComponent<Image>().sprite = ashesSprites[3];
+                break;
+
+            case "Ashes_Illusion":
+                ashessCG.GetComponent<Image>().sprite = ashesSprites[4];
                 break;
         }
 

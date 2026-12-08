@@ -38,8 +38,12 @@ public class TheoSpriteSwitch : MonoBehaviour
                 theoCG.GetComponent<Image>().sprite = theoSprites[2];
                 break;
 
-            case "Theo_Illusion":
+            case "Theo_Pissed":
                 theoCG.GetComponent<Image>().sprite = theoSprites[3];
+                break;
+
+            case "Theo_Illusion":
+                theoCG.GetComponent<Image>().sprite = theoSprites[4];
                 break;
         }
 

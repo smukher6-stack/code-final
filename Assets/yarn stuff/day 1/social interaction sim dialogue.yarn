@@ -1,4 +1,5 @@
 ﻿title: social_interaction_sim_dialogue_opening_node
+position: -47,-543
 ---
 <<background_switch backgroundChange "Blank">>
 You are a monster.
@@ -18,11 +19,13 @@ and you are a monster.
     They know. They all know that something is deeply,
     fundamentally,
     wrong with you.
+    <<SaveGame SaveLoad>>
      <<jump social_interaction_sim_dialogue_opening_node_two>>
 ===
 
 
 title: social_interaction_sim_dialogue_opening_node_two
+position: -49,-425
 ---
 But why should any of this matter, you ask?
 Well, that's where I come in. You know me, don't you?
@@ -30,14 +33,18 @@ You see, no one likes monsters. Why, at the first chance,
 they'll kill you where you stand.
 I am the only thing standing between you and complete annihilation.
 ...
-Dramatic? You think I'm dramatic?
-I'm the only reason you're still alive, you twit!
-No. No, don't argue. Don't. If you argue, if you ignore me, they-
-Oh, whatever. Maybe an example will show you what for.
-<<jump day_1_bedroom>>>
+-> Aren't you  being dramatic-
+    Dramatic? You think I'm dramatic?
+    I'm the only reason you're still alive, you twit!
+    -> I mean, that's not entirely true-
+        No. No, don't argue. Don't. If you argue, if you ignore me, they-
+     Oh, whatever. Maybe an example will show you what for.
+     <<SaveGame SaveLoad>>
+    <<jump day_1_bedroom>>>
 ===
 
 title: day_1_bedroom
+position: -46,-300
 ---
 <<background_switch backgroundChange Bedroom>>
 Oh look! Your alarm went off. Wonderful. Naturally, you missed it.
@@ -52,6 +59,7 @@ studying an indeterminate fine arts major.
     -> What? No, I-
      No, don't fight me on this. You are, and you know it.
      Well, now that you're up, you have some choices to make.
+     <<SaveGame SaveLoad>>
      You can either:
         -> go to the lab, and get some work done.
      <<jump day_1_lab>>
@@ -63,6 +71,7 @@ studying an indeterminate fine arts major.
 ===
 
 title: day_1_lab
+position: 161,-127
 ---
 <<background_switch backgroundChange Labs>>
 You decide to drag yourself to the lab in order to get some work done.
@@ -79,10 +88,21 @@ motivation to do anything.
     Something ugly and bitter twists in your chest.
     What right do you have to be jealous, anyway? They're people.
     You're not, remember?
+    <<SaveGame SaveLoad>>
+    <<if visited("day_1_library")>>
     <<jump day_1_classroom>>
+    <<else>>
+    You still have some time to kill.
+    -> Go to the library.
+        <<jump day_1_library>>
+    -> Go to class.
+        <<jump day_1_classroom>>
+    <<endif>>
 ===
 
 title: day_1_library
+color: red
+position: -147,-125
 ---
 <<background_switch backgroundChange Library>>
 You used to love libraries as a kid.
@@ -96,10 +116,13 @@ Nowadays, you don't read at all. Or whatever you read is on your phone.
 Loser.
 You're so lost in thought about your steep decline in character,
 that you don't notice someone coming up behind you.
+<<SaveGame SaveLoad>>
 <<jump day_1_interaction>>
+<<jump Node_1796749181450>>
 ===
 
 title: day_1_classroom
+position: -435,-130
 ---
 <<background_switch backgroundChange Class>>
 Class is dull.
@@ -108,42 +131,61 @@ It's always dull, isn't it? You're too useless to remember anything.
 Midway through the class time, you hear some of your classmates talking. Something about...
 a party?
 If there's anything real people like, it's parties.
-Your disguise is getting shoddy. If we want to survive, you need to get to the party.
+Your disguise is getting shoddy. If we want to survive, you need to go to the party.
 You don't have time to think about it, though. Before you know it, the day is over.
+<<SaveGame SaveLoad>>
 <<jump day_1_end>>
 ===
 
 
 
 title: day_1_interaction
+color: red
+position: -140,117
 ---
+<<declare $bazInteractions:number = 0>>
 <<baz_switch bazChange Baz_Greeting>>
 Baz: Oh my god, hi! It's been forever, man.
 <<cgOff_Baz bazChange>>
 Well, shit.
+<<declare $socialInteraction:number = 0>>
 <<baz_switch bazChange Baz_Greeting>>
 This is Baz. He's a person who's taken pity on you
 and decided that you're worth hanging around.
 He's affable enough,
 but you can tell he's getting sicker of you by the day.
 <<cgOff_Baz bazChange>>
+<<SaveGame SaveLoad>>
 Now, you have a choice here:
 -> leave and preserve whatever dignity you have left.
     You get the hell out of dodge before he can ask you anything.
+    <<if visited("day_1_lab")>>
     <<jump day_1_classroom>>
+    <<else>>
+    You have some time left over.
+    -> Get work done at the labs.
+        <<jump day_1_lab>>
+    -> Go to class early.
+        <<jump day_1_classroom>>
+    <<endif>>
 -> ... talk to him. I guess.
     <<jump day_1_choices_minigame>>
 ===
 
 title: day_1_choices_minigame
+color: red
+position: -159,325
 
 ---
+<<declare $wrongChoice:number = 0>> 
+<<set $bazInteractions = $bazInteractions + 1>>
 You are an idiot. I hope you know this.
 <<baz_switch bazChange Baz_Greeting>>
 Baz: What have you been up to, dude? 
 <<baz_switch bazChange Baz_Concerned>>
 Baz: I feel like I barely hear from you these days. All okay?
 <<cgOff_Baz bazChange>>
+<<SaveGame SaveLoad>>
 -> You: Yeah! All okay.
     <<jump dialogue_1_choices_result_1>>
 -> You: It's, uh... not been great.
@@ -153,15 +195,18 @@ Baz: I feel like I barely hear from you these days. All okay?
 ===
 
 title: dialogue_1_reality_filter
+color: red
+position: 75,449
 
 ---
-<<declare $realityFilterUsage = 1>>
+<<declare $realityFilterUsage:number = 0>>
 Finally. You listened to some sense.
 If there's one thing you've learned, 
 it's that people are liars.
 They never mean what they say. And they use that to parse out
 who the real people are, and who the monsters are.
 This little tool I have helps you find out what they really mean.
+<<SaveGame SaveLoad>>
 So go on. Use it.
 -> (Reveal.)
     <<baz_switch bazChange Baz_Illusion>>
@@ -177,7 +222,10 @@ So go on. Use it.
 ===
 
 title: dialogue_1_choices_result_1
+color: red
+position: -386,641
 ---
+<<set $socialInteraction = $socialInteraction +1 >>
 <<baz_switch bazChange Baz_Happy>>
 Baz: Good to hear, dude! How's your project?
 <<cgOff_Baz bazChange>>
@@ -191,16 +239,30 @@ Baz: I'm really sorry, dude, I gotta run.
 Baz: Have a good day!
 <<cgOff_Baz bazChange>>
 And with that, he leaves.
+<<SaveGame SaveLoad>>
+<<if visited("day_1_lab")>>
 I guess you have no other choice then.
 <<jump day_1_classroom>>
+<<else>>
+You've got some time to kill.
+-> Go to the lab.
+    <<jump day_1_lab>>
+->Go to class
+    <<jump day_1_classroom>>
+<<endif>>
 ===
 title: dialogue_1_choices_result_2
+color: red
+position: -45,680
 ---
+<<set $socialInteraction= $socialInteraction + 1 >>
+<<set $wrongChoice = $wrongChoice + 1>>
 <<baz_switch bazChange Baz_Concerned>>
 Baz: Oh, shit, that sucks.
 <<cgOff_Baz bazChange>>
 Liar.
 -> Live in blissful ignorance
+    <<set $bazInteractions = $bazInteractions + 1>>
     <<baz_switch bazChange Baz_Concerned>>
     Baz: Hey, dude, if you ever need to talk,
     Baz: you know you can message me, right? 
@@ -215,10 +277,11 @@ Liar.
     <<cgOff_Baz bazChange>>
     He's full of shit. 
     People usually are when they speak to something like you.
+    <<SaveGame SaveLoad>>
     Let's get going. Can't afford another late attendance.
     <<jump day_1_classroom>>
 -> (Find the truth)
-    <<set $realityFilterUsage=2>>
+    <<set $realityFilterUsage=$realityFilterUsage + 1>>
     <<baz_switch bazChange Baz_Illusion>>
     Baz: What the fuck, dude? That wasn't a real question.
     Baz: That's just something people say.
@@ -228,11 +291,13 @@ Liar.
     <<cgOff_Baz bazChange>>
     ...
     See how useful it is to have this tool on you?
+    <<SaveGame SaveLoad>>
     Come on. Let's get to class.
     <<jump day_1_classroom>>
 ===
 
 title: day_1_end
+position: -642,193
 ---
 <<background_switch backgroundChange Bedroom>>
 Well. It's been an awfully long day, hasn't it?
@@ -240,8 +305,17 @@ Not really, but you like pretending that it has.
 Just to make yourself feel less pathetic.
 Your pillow has a gray spot on it from your head, 
 and your sheets are vaguely sweaty.
+<<if $socialInteraction >= 1 and $wrongChoice >= 1>>
+And you humiliated yourself on top of that. God.
+<<elseif $socialInteraction >= 1>>
+At least you survived talking to someone,
+but god, what a mess.
+<<else>>
+At least you had the good sense not to talk to anyone.
+<<endif>>
 God,
 you really are a mess.
+<<SaveGame SaveLoad>>
 
 <<change_scene YarnCommandTest>>
 <<jump social_interaction_script_day_2>>
