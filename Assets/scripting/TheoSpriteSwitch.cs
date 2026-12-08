@@ -43,5 +43,11 @@ public class TheoSpriteSwitch : MonoBehaviour
                 break;
         }
 
-    }     
+    }
+
+    [YarnCommand("cgOff_Theo")]
+    public void theoOff()
+    {
+        theoCG.gameObject.SetActive(false);
+    }
 }

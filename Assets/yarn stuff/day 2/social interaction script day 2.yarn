@@ -1,6 +1,44 @@
 ﻿title: social_interaction_script_day_2
 ---
-meowmeowmeowmeowmeowmeowmeowmeowmeowmeowmeowmeowmeowmeow
+<<background_switch backgroundChange Blank>>
+It's Friday.
+You used to like Fridays. You used to like a lot of things. 
+You quickly learned that liking things is futile and unproductive, as well as a weakness.
+Also, it reminds you of some stupid song you used to like as a kid.
+Eugh. It's still wormed into your brain.
+No matter. 
+It's Friday. Which means you have class.
+<<if $realityFilterUsage >= 1>>
+Of course, you're equipped with your new trusty tool! 
+Now, you won't make a fool of yourself.
+More than usual, anyway.
+<<else>>
+Hopefully, you don't screw it up like you did yesterday.
+Maybe try looking for actual meaning
+instead of being an idiot and taking everything at face value.
+Try that.
+<<endif>>
+Same choices as yesterday-
+-> Labs. To do work.
+    <<jump day_2_lab>>
+-> Library (for some reason.)
+    <<jump day_2_library>>
+-> Go to class early.
+    <<jump day_2_class>>
+===
 
-<<quit_Game YarnCommandTest>>
+title: day_2_lab
+---
+Unfortunately, when you go to the lab today, you aren't alone.
+There's someone at the computer next to you.
+===
+
+title: day_2_library
+---
+ashes_interaction
+===
+
+title: day_2_class
+---
+baz_again_interaction
 ===

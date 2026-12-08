@@ -41,5 +41,11 @@ public class CharacterSpriteScript : MonoBehaviour
 
       
     }
+
+    [YarnCommand ("cgOff_Baz")]
+    public void bazOff()
+    {
+        characterCG.gameObject.SetActive (false);
+    }
     
 }

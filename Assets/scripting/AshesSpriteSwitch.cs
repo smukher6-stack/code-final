@@ -42,7 +42,13 @@ public class AshesSpriteSwitch : MonoBehaviour
         }
 
     }
-            
-           
+
+    [YarnCommand("cgOff_Ashes")]
+    public void ashesOff()
+    {
+        ashessCG.gameObject.SetActive(false);
+    }
+
+
 
 }
