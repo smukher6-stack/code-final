@@ -9,14 +9,14 @@ Also, it reminds you of some stupid song you used to like as a kid.
 Eugh. It's still wormed into your brain.
 No matter. 
 It's Friday. Which means you have class.
-<<if $socialInteraction >= 2 and $wrongChoice == 1>>
+<<if $socialInteraction ==1 and $wrongChoice == 1>>
 Considering you made a total ass of yourself yesterday,
 it's best we don't talk to anyone.
-<<elseif $socialInteraction >= 1 and $realityFilterUsage >= 1>>
+<<elseif $socialInteraction == 1 and $realityFilterUsage == 1>>
 Of course, you're equipped with your new trusty tool! 
 Now, you won't make a fool of yourself.
 More than usual, anyway.
-<<elseif $socialInteraction <= 1>>
+<<elseif $socialInteraction == 1>>
 Hopefully, you don't screw it up like you did yesterday.
 Maybe try looking for actual meaning
 instead of being an idiot and taking everything at face value.
@@ -31,7 +31,6 @@ Your hair is greasy. How long has it been since you showered?
     You're disgusting. Filthy fucking creature.
     If I wasn't part of you,
     I'd be long gone.
-<<SaveGame SaveLoad>>
 Same choices as yesterday-
 -> Labs. To do work.
     <<jump day_2_lab>>
@@ -68,7 +67,6 @@ Theo: Lost my temper there.
 <<theo_switch theoChange Theo_Greeting>>
 Theo: Sup. 
 <<cgOff_Theo theoChange>>
-<<SaveGame SaveLoad>>
 -> You: Sup.
     <<jump day_2_interaction_1>>
 -> You make the wise choice and walk away.
@@ -90,7 +88,6 @@ Theo: Anything interesting you're working on?
 Theo: Like, not that you have to share.
 Theo: Or anything.
 <<cgOff_Theo theoChange>>
-<<SaveGame SaveLoad>>
 -> You: Oh yeah! I have something.
     <<jump day_2_interaction_1_subchoice_1>>
 -> You: Eh... nothing special.
@@ -133,8 +130,8 @@ Theo: I haven't had time to do much with it. Class and all.
 He's lying. Of course he is.
 Your idea is juvenile as all hell.
 Come on, let's see what he's really saying.
-<<SaveGame SaveLoad>>
-<<jump day_2_reality_filter_2>>
+->(Reveal.)
+    <<jump day_2_reality_filter_2>>
 ===
 
 title: day_2_interaction_1_subchoice_2
@@ -152,7 +149,6 @@ Theo: ... just mine.
 <<cgOff_Theo theoChange>>
 You two turn to your respective computers.
 That's the end of that for the next hour or two.
-<<SaveGame SaveLoad>>
 <<if visited("day_2_library")>>
 Guess it's time for class.
 <<jump day_2_class>>
@@ -186,7 +182,6 @@ Theo: I'm too busy to care about your shit.
 Theo: Whatever it is probably isn't worth my time.
 <<endif>>
 <<cgOff_Theo theoChange>>
-<<SaveGame SaveLoad>>
 Ok. Now you're more informed.
 -> You: Oh yeah! I have something.
     <<jump day_2_interaction_1_subchoice_1>>
@@ -234,10 +229,9 @@ Without me,
 you wouldn't even be standing here.
 ...
 you really are a waste of resources, you know that?
-<<if visited("day_2-library")>>
+<<if visited("day_2_library")>>
 It's time for class.
 Come on.
-<<SaveGame SaveLoad>>
 <<jump day_2_class>>
 <<else>>
 Guess you have some time to kill.
@@ -255,7 +249,6 @@ color: green
 position: -333,-16
 ---
 You get the fuck out before things can get worse.
-<<SaveGame SaveLoad>>
 <<if visited("day_2_library")>>
 <<jump day_2_class>>
 <<else>>
@@ -306,14 +299,13 @@ Ashes: Hey! Uh...
 Ashes: Haven't seen you around here.
 Ashes: Come here often?
 <<cgOff_Ashes ashesChange>>
-<<SaveGame SaveLoad>>
 -> You: Not really! It's nice, though.
     <<jump day_2_interaction_2>>
 -> Get the fuck out. Just get the fuck out.
     <<jump day_2_avoidance_2 >>
 ===
 
-title: day_2_interaction_2 
+title: day_2_interaction_2
 color: blue
 position: -125,-130
 ---
@@ -388,13 +380,12 @@ position: -197,335
 <<set $wrongChoice = $wrongChoice + 1>>
 <<set $ashesInteraction = $ashesInteraction + 1>>
 <<set $socialInteraction = $socialInteraction + 1>>
-<<if $wrongChoice >= 2>>
+<<if $realityFilterUsage >= 3>>
 ...
 You know what?
 Fuck you.
 I'm just gonna show you what's really going on.
 <<set $realityFilterUsage = $realityFilterUsage + 1>>
-<<if $realityFilterUsage >= 3>>
 <<ashes_switch ashesChange Ashes_Illusion>>
 Ashes: If it wasn't illegal, I'd bash your fucking head in.
 Ashes: I mean, it'd be so nice, wouldn't it?
@@ -406,9 +397,8 @@ Ashes: Why would I care about what you think?
 Ashes: You have no fashion sense.
 Ashes: Clearly.
 Ashes: Get out of my sight.
-<<elseif $realityFilterUsage <= 1>>
+<<elseif $realityFilterUsage >= 1>>
 Ashes: Eugh. What the hell?
-<<endif>>
 <<cgOff_Ashes ashesChange>>
 ...
 You don't hear Ashes speak. You leave.
@@ -437,7 +427,7 @@ You...
 <<endif>>
 ===
 
-title: day_2_avoidance_2 
+title: day_2_avoidance_2
 color: blue
 position: 125,359
 ---
@@ -455,21 +445,195 @@ You have some time to kill.
 
 title: day_2_class
 color: red
-position: 219,-346
+position: 378,-418
 ---
+<<background_switch backgroundChange Class>>
 The class is abuzz with excitement. 
 Right.
 The party is tomorrow, remember?
 Of course you don't.
 You have the memory of an amoeba.
 You don't have time to dwell on this, though.
-<<set $bazInteractions = $bazInteractions + 1>>
 <<baz_switch bazChange Baz_Greeting>>
 Baz: Hey! Didn't know we were in the same class.
 Baz: Good to see you.
+<<cgOff_Baz bazChange>>
+you have got to be FUCKING kidding me.
+<<if $bazInteractions >= 1>>
+This guy again? God, he just seems insufferable.
+Do you really wanna talk to him?
+In public?
+Why is he even approaching you? Is this a trap?
+<<else>>
+You're not used to people approaching you
+unless they have ulterior motives.
+And usually, they always do.
+Fuck.
+<<endif>>
+<<set $bazInteractions = $bazInteractions + 1>>
+<<baz_switch bazChange Baz_Happy>>
+Baz: Soooo...
+Baz: The party tomorrow.
+<<baz_switch bazChange Baz_Concerned>>
+Baz: Personally, it's not my scene, but my sibling and my boyfriend are going.
+Baz: So, you know. 
+<<baz_switch bazChange Baz_Happy>>
+Baz: Gotta keep up appearances, haha.
+<<cgOff_Baz bazChange>>
+-> You: Um... if you want, I could come with you.
+    <<jump day_2_interaction_3_1>>
+-> You: Yeah... haha...
+    <<jump day_2_interaction_3_2>>
+-> Turn away. Please, for the love of god, turn away.
+    <<jump day_2_avoidance_3>>
+===
+
+title: day_2_interaction_3_1
+color: red
+position: 112,-263
+---
+<<set $bazInteractions = $bazInteractions + 1>>
+<<set $wrongChoice = $wrongChoice + 1>>  
+...
+what?
+What the fuck are you doing?
+You can't be so direct-
+<<baz_switch bazChange Baz_Happy>>
+Baz: Oh, that'd be nice!
+Baz: Might be nice to make a friend along the way.
+Baz: Besides, I think it'll be fun,
+Baz: not being the only awkward person there.
+Baz: We can bond!
+Baz: ...
+Baz: Pretend I didn't say that!
+Baz: Haha!
+<<cgOff_Baz bazChange>>
+...
+What the fuck?
+Ugh.
+This is too good to be true, and we both know it.
+Come on, let's see what's really going on.
+-> (Reveal.)
+    -> Wait, what? No other option?
+        <<if $realityFilterUsage >= 2>>
+        Oh come on. You know the drill. 
+        You should be used to it by now. 
+        Ignorance is hell, darling.
+        <<elseif $realityFilterUsage < 2>>
+        You've been ignoring my advice long enough.
+        Face reality instead of running like a coward.
+        <<endif>>
+    <<jump day_2_reality_filter_3>>
+===
+
+title: day_2_reality_filter_3
+---
+<<set $realityFilterUsage = $realityFilterUsage + 1>>
+<<baz_switch bazChange Baz_Illusion>>
+<<if $realityFilterUsage >= 4>>
+Baz: If we didn't have witnesses,
+Baz: and if I wouldn't get expelled for damaging the equipment,
+Baz: I'd take your greasy, disgusting head
+Baz: and ram it through the monitor,
+Baz: again,
+Baz: and again,
+Baz: and again.
+Baz: It's only fair, isn't it?
+Baz: Your existence is a curse.
+Baz: Someone has to get rid of it.
+<<elseif $realityFilterUsage == 3>>
+Baz: I don't mean any of it.
+Baz: Why would I?
+Baz: Why would anyone?
+Baz: If you did show up at the party, we'd have to torch the place.
+Baz: Whatever disease you have needs to be eradicated.
+Baz: I'm not letting this party become a sort of...
+Baz: ... social ineptitude super spreader event.
+Baz: The thought of it makes me wanna puke.   
+<<elseif $realityFilterUsage == 2>>
+Baz: Ew. Ew ew ew.
+Baz: What the fuck am I thinking?
+Baz: I can't be seen around you, what the fuck?
+Baz: I don't know what kind of... social contagion you have,
+Baz: but I want no part in it.
+Baz: Eugh.
+Baz: Weirdo.
+<<elseif $realityFilterUsage <= 1>>
+Baz: Dude, seriously?
+Baz: What makes you think I was serious?
+Baz: You're gullible as fuck.
+Baz: I'm gonna leave, and I better not see your ass at the party.
+<<endif>>
+...
+Baz leaves, seemingly unaware of what just went through your head.
+-> What the hell-
+    Don't be so snippy, you needed that.
+    Trust me.
+    Anyway, back to your work. Chop chop.
+    <<jump day_2_end>>
+===
+
+title: day_2_interaction_3_2
+color: red
+position: 223,-65
+---
+<<set $bazInteractions = $bazInteractions + 1>>
+Neither of you speak for a while.
+Baz: ...
+<<baz_switch bazChange Baz_Happy>>
+Baz: I'll, um, get going then!
+Baz: If you wanna swing by the party, lemme know!
+<<cgOff_BaZ  bazChange>>
+And with that, he leaves.
+Well.
+After a long day of classwork, you go back to your dorm.
+<<jump day_1_end>>
+===
+
+title: day_2_avoidance_3
+color: red
+position: 603,-49
+---
+<<if $socialInteraction >= 3>>
+You give him a weak smile, and say something about social battery.
+Wait.
+Social battery?
+Since when did we use terms like that?
+What the fuck?
+<<baz_switch bazChange Baz_Concerned>>
+Baz: Oof.
+Baz: Yeah, I get it.
+<<baz_switch bazChange Baz_Greeting>>
+Baz: I'll leave you to it! 
+Baz: Catch you later!
+<<cgOff_Baz bazChange>>
+...
+what the ever loving FUCK was that?
+<<else>>
+You turn your head away. Best not to acknowledge him.
+Something in his face crumples, but you don't see it.
+Or hear what he says.
+Best not to.
+<<endif>>
+Welp, that's a long day of class done.
+You barely remember what you did.
+<<jump day_2_end>>
 ===
 
 title: day_2_end
+position: -84,634
+<<background_switch backgroundChange Bedroom>>
+You get back to your dorm.
+Without bothering to 
+<<jump day_2_stats>>
+===
+
+title: day_2_stats
 ---
-end of day
+(Your social interaction count is {$socialInteraction}!)
+(You screwed up {$wrongChoice} times!)
+(You interacted with Baz {$bazInteractions} times!)
+(You interacted with Ashes {$ashesInteraction} times!)
+(You interacted with Theo {$theoInteractions} times!)
+(You used the reality filter {$realityFilterUsage} times!)
 ===
