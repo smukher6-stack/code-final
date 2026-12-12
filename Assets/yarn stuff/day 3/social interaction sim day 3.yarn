@@ -1,0 +1,51 @@
+﻿title: social_interaction_sim_day_3
+---
+<<background_switch backgroundChange Blank>>
+You wake up at 5 in the afternoon, for once.
+You don't sleep easily. You never do.
+You never have.
+...
+Oh, well. It's Saturday. 
+<<background_switch backgroundChange Bedroom>>
+The day of the party, remember? Idiot.
+<<if visited("day_2_interaction_3_1")>>
+And you had the audacity to take that invitiation at face value.
+Are you kidding me?
+God, it's like talking to a brick wall with you sometimes.
+<<else>>
+Of course, no one invited you. No one would, in their right mind.
+<<endif>>
+Well, you have a choice now, don't you?
+Go to the party and make an ass of yourself, 
+or do the right thing and stay here.
+I think we all know what the obvious choice is.
+-> STAY IN STAY IN STAY IN STAY IN
+    <<jump stay_in>>
+-> You: No.
+    <<jump no_what_the_hell>>
+-> Ehhhh...
+    <<jump ehhhhh_maybe>>
+===
+
+title: stay_in
+---
+Good. Good job.
+Aren't things so much easier when you listen?
+You stay in bed, watching meaningless videos.
+Minutes tick by.
+Then hours.
+Then, before you know it, the sun comes up.
+Your bedsheets feel sweaty.
+Your hair is greasy.
+Isn't it much better that no one saw you?
+After all,
+you are a monster.
+===
+
+title: no_what_the_hell
+---
+===
+
+title: ehhhhh_maybe
+---
+===

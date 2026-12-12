@@ -622,9 +622,11 @@ You barely remember what you did.
 
 title: day_2_end
 position: -84,634
+---
 <<background_switch backgroundChange Bedroom>>
 You get back to your dorm.
-Without bothering to 
+Without bothering to change, you slip into your bed, 
+and fall asleep.
 <<jump day_2_stats>>
 ===
 

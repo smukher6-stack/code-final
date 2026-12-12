@@ -32,4 +32,16 @@ public class YarnCommandTest : MonoBehaviour
         Debug.Log("woo ok here we go count one Guilty count two Guilty count three");
     }
 
+    [YarnCommand("bad_end")]
+    public void EndScene()
+    {
+        SceneManager.LoadScene("BadEnd");
+        Debug.Log("oopsie");
+    }
+
+    public void EndGame()
+    {
+        SceneManager.LoadScene("GoodENd");
+        Debug.Log("party rockers in the house tonight 'erm actually its party rock is' ... '...' *vigorously making out*");
+    }
 }
