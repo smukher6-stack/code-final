@@ -39,6 +39,7 @@ public class YarnCommandTest : MonoBehaviour
         Debug.Log("oopsie");
     }
 
+    [YarnCommand ("good_end")]
     public void EndGame()
     {
         SceneManager.LoadScene("GoodENd");

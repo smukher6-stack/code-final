@@ -138,6 +138,7 @@ title: day_2_interaction_1_subchoice_2
 color: green
 position: -451,137
 ---
+<<set $theoInteractions = $theoInteractions + 1>>
 <<set $socialInteraction = $socialInteraction + 1>>
 Good choice. It's the truth, anyway.
 <<theo_switch theoChange Theo_Concerned>>
@@ -583,7 +584,7 @@ Baz: ...
 <<baz_switch bazChange Baz_Happy>>
 Baz: I'll, um, get going then!
 Baz: If you wanna swing by the party, lemme know!
-<<cgOff_BaZ  bazChange>>
+<<cgOff_Baz  bazChange>>
 And with that, he leaves.
 Well.
 After a long day of classwork, you go back to your dorm.

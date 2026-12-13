@@ -23,8 +23,6 @@ I think we all know what the obvious choice is.
     <<jump stay_in>>
 -> You: No.
     <<jump no_what_the_hell>>
--> Ehhhh...
-    <<jump ehhhhh_maybe>>
 ===
 
 title: stay_in
@@ -40,12 +38,248 @@ Your hair is greasy.
 Isn't it much better that no one saw you?
 After all,
 you are a monster.
+<<bad_end YarnCommandChange>>
 ===
 
 title: no_what_the_hell
 ---
+<<set $wrongChoice = $wrongChoice + 1>>
+...
+No?
+What the hell do you mean,
+no?
+What are you thinking? 
+And since when did you-
+->You: No! Shut up!
+    Shut up?
+    Shut UP?
+    SINCE WHEN DO YOU TELL ME TO SHUT UP?!
+    I AM THE ONLY REASON YOU'RE ALIVE!
+    I AM THE ONLY ONE YOU HAVE!
+    ->You: Shut the hell up! I'm getting my phone!
+    Oh what, you think your friends will help you?
+    <<if $ashesInteraction >= 1>>
+    -> You: Call Ashes
+        <<jump ashes_call>>
+    <<elseif $theoInteractions >= 1>>
+    -> You: Call Theo
+        <<jump theo_call>>
+    <<elseif $bazInteractions >= 2>>
+    -> You: Call Baz
+        <<jump baz_call>>
+    <<elseif $ashesInteraction == 0 or $theoInteractions == 0 or $bazInteractions == 0>>
+        <<jump nobody_call>>
+    <<endif>>
+    ...
+    <<if $socialInteraction >= 3>>
+    ->You: I've been listening to you for long enough!
+    <<jump party_time>>
+    ...
+    Fuck.
+    <<endif>>
 ===
 
-title: ehhhhh_maybe
+title: baz_call
 ---
+You call Baz on the phone.
+What do you mean he picked up?
+Baz: Hey dude! You good?
+Baz: You still comming to the party tonight?
+You: Still iffy on that.
+Baz: That's okay!
+Baz: It's nice hearing from you.
+...
+What the hell?
+Why did he pick up?
+You-
+-> You: shut up.
+    What?
+    You: Shut up! I am so sick of my life being governed by you!
+    You: You know what?
+    You: I'm going out.
+    <<jump party_time>>
+...
+===
+
+title: ashes_call
+---
+You call Ashes on the phone.
+Ashes: mmmngh...
+Ashes: huh?
+Ashes: Oh shit! Hi!
+Ashes: You woke me up, sorry.
+You: Shit, sorry!
+Ashes: It's good! I gotta get up anyway.
+Ashes: My classmates invited me to some party. 
+Ashes: I do like parties, though.
+Ashes: It'll take me a while to get ready though.
+Ashes: I'll call you back when I can!
+...
+What the hell?
+Why did they pick up?
+You-
+-> You: shut up.
+    What?
+    You: Shut up! I am so sick of my life being governed by you!
+    You: You know what?
+    You: I'm going out.
+    <<jump party_time>>
+...
+===
+
+title: theo_call
+---
+You call Theo on the phone.
+Theo: Shit, dude, what's up?
+Theo: Problems with your project?
+You: Yeah, um... not really. Just wanted to call.
+Theo: Oh, nice.
+You hear the clatter of something in the background.
+Sticks...?
+Theo: Shit, yeah, there's some stupid party I have to go to.
+Theo: Don't really wanna, but my boyfriend will be lonely if I don't.
+Theo: Takes out of my drum practice time.
+Theo: Smell ya later.
+...
+What the hell?
+Why did he pick up?
+You-
+-> You: shut up.
+    What?
+    You: Shut up! I am so sick of my life being governed by you!
+    You: You know what?
+    You: I'm going out.
+    <<jump party_time>>
+...
+===
+
+title: nobody_call
+---
+Who are you going to call?
+God, you're pathetic.
+You really do have nobody, do you?
+Well,
+you know what to do.
+<<jump stay_in>>
+===
+
+title: party_time
+---
+<<if $realityFilterUsage >= 4>>
+You can feel everyone's eyes on you at the party. 
+And I mean everyone's.
+The disgust on their faces is palpable. You're not supposed to be here.
+You hide out by the drinks. Surely no one will spot you here.
+They taste awful. You drink one.
+Then another. 
+Then another, and another.
+Before you know it, everything looks blurry. Your head spins.
+You stumble out to get some fresh air,
+and find yourself on the roof of the building.
+Staring out at the city below you, 
+at all the people who want you to disappear, 
+including yourself, 
+you almost consider doing something
+really
+really
+stupid.
+<<bad_end YarnCommandChange>>
+<<elseif $realityFilterUsage >= 3>>
+Everyone's eyes aren't on you,
+but you sure do feel like it. It's not a very good feeling, is it?
+You should've stayed home. It sucks here.
+But you're here anyway.
+You make meaningless small talk in an attempt to get through the night.
+It doesn't help.
+After a few drinks, you head back. 
+It... it won't ever feel good, will it?
+No matter what.
+You can pretend to be a human all you want, but it'll never work.
+<<bad_end YarnCommandChange>>
+<<else>>
+The party is loud. Really, really loud. 
+You never really liked loud noises. They made your ears and head hurt. 
+But, for some reason, armed with headphones, you don't feel as bad. 
+You talk to to some people you recognize, when-
+<<baz_switch bazChange Baz_Happy>>
+Baz: Holy shit, you actually came!
+Baz: You have no idea how good it is to see you! 
+<<cgOff_Baz bazChange>>
+You: Oh my gosh, hi!
+...
+You don't remember the last time you spoke.
+<<baz_switch bazChange Baz_Happy>>
+Baz: Oh my gosh, this is such a relief.
+Baz: Come on! I've mostly been sticking with people I know.
+<<cgOff_Baz>>
+Baz drags you over to the corner, where you're confronted with-
+<<if visited("day_2_library")>>
+<<ashes_switch ashesChange Ashes_Greeting>>
+the nice fashion major from the library,
+<<cgOff_Ashes ashesChange>>
+<<else>>
+<<ashes_switch ashesChange Ashes_Greeting>>
+a friendly, fashionable stranger,
+<<cgOff_Ashes ashesChange>>
+<<endif>>
+and,
+<<if visited("day_2_lab")>>
+<<theo_switch theoChange Theo_Happy>>
+the nice guy from the lab,
+<<cgOff_Theo theoChange>>
+<<else>>
+<<theo_switch theoChange Theo_Happy>>
+a friendly looking dude with his hands in his pockets.
+<<cgOff_Theo theoChange>>
+<<endif>>
+<<baz_switch bazChange Baz_Greeting>>
+Baz: Hey! Found someone else I know.
+Baz: This is my sibling, Ashes, and my boyfriend, Theo.
+<<cgOff_Baz bazChange>>
+<<ashes_switch ashesChange Ashes_Greeting>>
+<<if visited("day_2_library")>>
+Ashes: Oh hey! Hi! It's so nice seeing you again.
+Ashes: Glad you could come!
+<<cgOff_Ashes ashesChange>>
+<<else>>
+Ashes: Hey! It's nice to meet you.
+Ashes: Love your outfit!
+<<cgOff_Ashes ashesChange>>
+<<endif>>
+<<theo_switch theoChange Theo_Happy>>
+<<if visited("day_2_lab")>>
+Theo: Oh hey! 
+Theo: You doing okay?
+<<if visited("day_2_interaction_1_subchoice_1")>>
+Theo: Babe, this is the guy with the cool game idea I told you about!
+<<theo_switch theoChange Theo_Greeting>>
+Theo: So, uh, we're kinda in a band.
+Theo: I mean,
+Theo: if you need help with animation,
+Theo: or technical shit or anything,
+<<theo_switch theoChange Theo_Happy>>
+Theo: call me. Or Baz, or Ash. Uh, yeah.
+<<cgOff_Theo theoChange>>
+<<else>>
+It's good to see you, dude!
+<<endif>>
+<<else>>
+Theo: Sup.
+Theo: You having a good time so far?
+You: Uh, yeah!
+<<endif>>
+Baz: Shit, and here I thought it'd just be the three of us.
+Baz: It's good to have someone else around.
+Baz: I don't think any of us ever really caught your name! What is it?
+You: Oh! It's...
+You can barely hear yourself over the sound of the party, 
+but you see them smile.
+Somehow,
+things don't seem so bleak anymore.
+You are a monster,
+but so what? 
+If they like being around you,
+maybe monstrous isn't such a bad thing to be.
+<<good_end YarnCommandChange>>
+<<endif>>
 ===
