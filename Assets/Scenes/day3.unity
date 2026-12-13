@@ -203,7 +203,6 @@ MonoBehaviour:
   - {fileID: 5877821080625848235, guid: 3fa668b2b1ae60f448d89cd35e973782, type: 3}
   - {fileID: 1153437149521081237, guid: f8b0b494c50b96a40878a1643ef5c20c, type: 3}
   - {fileID: -9114994798480228577, guid: 0e0efa6f132923646b7ff2793c3fbe3d, type: 3}
-  - {fileID: 7285368863261542291, guid: 0fde4e2124ad1954883763826105751a, type: 3}
   - {fileID: -7423486568947488003, guid: ccdc5e00a3a20994e9b7adb5959e7bd8, type: 3}
   ashessCG: {fileID: 1893420513}
 --- !u!4 &446117900
@@ -374,7 +373,6 @@ MonoBehaviour:
   - {fileID: -1750492832144376101, guid: 20cdc107a762a0848b0ab01e21dd21a6, type: 3}
   - {fileID: -7920787330515931132, guid: 3becd2ba404bb7f41b9c43b113c9f078, type: 3}
   - {fileID: 2337573515040241688, guid: 2a38ec145f8419646990eaec0de0332b, type: 3}
-  - {fileID: -7920787330515931132, guid: 3becd2ba404bb7f41b9c43b113c9f078, type: 3}
   - {fileID: -7920787330515931132, guid: 3becd2ba404bb7f41b9c43b113c9f078, type: 3}
   characterCG: {fileID: 2043123497}
 --- !u!4 &1092259714
@@ -653,6 +651,18 @@ PrefabInstance:
     - target: {fileID: 2958262985454349539, guid: 52571f68872914e24837210513edea1d, type: 3}
       propertyPath: m_SizeDelta.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2958262986446477831, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_Color.b
+      value: 0.3181274
+      objectReference: {fileID: 0}
+    - target: {fileID: 2958262986446477831, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_Color.g
+      value: 0.3181274
+      objectReference: {fileID: 0}
+    - target: {fileID: 2958262986446477831, guid: 52571f68872914e24837210513edea1d, type: 3}
+      propertyPath: m_Color.r
+      value: 0.3433962
       objectReference: {fileID: 0}
     - target: {fileID: 2958262986520364887, guid: 52571f68872914e24837210513edea1d, type: 3}
       propertyPath: m_AnchorMax.y

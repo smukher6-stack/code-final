@@ -424,7 +424,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 336f5de605de47948b17f0c8a3e48945, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AshesSpriteSwitch
-  ashesSprites: []
+  ashesSprites:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   ashessCG: {fileID: 2074957742}
 --- !u!4 &423165760
 Transform:

@@ -132,6 +132,20 @@ Your idea is juvenile as all hell.
 Come on, let's see what he's really saying.
 ->(Reveal.)
     <<jump day_2_reality_filter_2>>
+->No.
+    Really? What the hell?
+    Why are you like this?
+    ...
+    <<if visited("day_2_library")>>
+    Guess it's time for class.
+    <<jump day_2_class>>
+    <<else>>
+    You have some time to kill.
+    -> Go to the library.
+        <<jump day_2_library>>
+    -> Go to class.
+        <<jump day_2_class>>
+    <<endif>>
 ===
 
 title: day_2_interaction_1_subchoice_2
@@ -566,6 +580,7 @@ Baz: You're gullible as fuck.
 Baz: I'm gonna leave, and I better not see your ass at the party.
 <<endif>>
 ...
+<<cgOff_Baz bazChange>>
 Baz leaves, seemingly unaware of what just went through your head.
 -> What the hell-
     Don't be so snippy, you needed that.
@@ -639,4 +654,6 @@ title: day_2_stats
 (You interacted with Ashes {$ashesInteraction} times!)
 (You interacted with Theo {$theoInteractions} times!)
 (You used the reality filter {$realityFilterUsage} times!)
+<<final_change_scene YarnCommandTest>>
+<<jump social_interaction_sim_day_3>>
 ===

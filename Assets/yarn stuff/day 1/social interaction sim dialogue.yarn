@@ -210,6 +210,14 @@ So go on. Use it.
         <<jump dialogue_1_choices_result_1>>
     ->You: It's, uh... not been great.
         <<jump dialogue_1_choices_result_2>>
+-> Um... no. (WRONG CHOICE)
+    Seriously?
+    Come on.
+    Fine. What's your pick?
+    ->You: Yeah! All okay.
+        <<jump dialogue_1_choices_result_1>>
+    ->You: It's, uh... not been great.
+        <<jump dialogue_1_choices_result_2>>
 ===
 
 title: dialogue_1_choices_result_1

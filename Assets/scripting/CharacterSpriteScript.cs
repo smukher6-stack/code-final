@@ -37,12 +37,8 @@ public class CharacterSpriteScript : MonoBehaviour
                 characterCG.GetComponent<Image>().sprite = characterSprites[2];
                 break;
 
-            case "Baz_Pissed":
-                characterCG.GetComponent<Image>().sprite = characterSprites[3];
-                break;
-
             case "Baz_Illusion":
-                characterCG.GetComponent<Image>().sprite = characterSprites[4];
+                characterCG.GetComponent<Image>().sprite = characterSprites[3];
                 break;
 
         }
